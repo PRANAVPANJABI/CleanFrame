@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CleanFrame — Local Watermark Remover</title>
+<style>
+  :root {
+    --bg: #0a0c14;
+    --surface: rgba(17, 22, 36, 0.86);
+    --surface-2: rgba(28, 35, 56, 0.72);
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #00d4ff;
+    --accent-2: #8b5cf6;
+    --ok: #34d399;
+    --warn: #fbbf24;
+    --danger: #fb7185;
+    --radius: 14px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -10%, rgba(139, 92, 246, 0.18), transparent 60%),
+      radial-gradient(900px 500px at 10% 10%, rgba(0, 212, 255, 0.12), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 20px 18px 48px;
+  }
+
+  .app { max-width: 1120px; margin: 0 auto; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px;
+    padding: 14px 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    backdrop-filter: blur(16px);
+    margin-bottom: 18px;
+  }
+  .logo {
+    font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .badge {
+    font-size: 0.76rem; font-weight: 600;
+    padding: 5px 11px; border-radius: 999px;
+    background: rgba(52, 211, 153, 0.14); color: var(--ok);
+    border: 1px solid rgba(52, 211, 153, 0.28);
+  }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    margin-bottom: 18px;
+  }
+  .step {
+    padding: 10px 12px; border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.8rem; font-weight: 600; color: var(--muted);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .step-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--surface-2); color: var(--muted);
+    display: grid; place-items: center; font-size: 0.74rem; font-weight: 800;
+  }
+  .step.active { border-color: var(--accent); color: var(--text); }
+  .step.active .step-num { background: var(--accent); color: #04131c; }
+  .step.done { border-color: rgba(52, 211, 153, 0.45); color: var(--text); }
+  .step.done .step-num { background: var(--ok); color: #052e16; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(14px);
+  }
+
+  .dropzone {
+    border: 1.8px dashed rgba(0, 212, 255, 0.4);
+    border-radius: 12px;
+    padding: 32px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .dropzone:hover, .dropzone.dragover {
+    border-color: var(--accent);
+    background: rgba(0, 212, 255, 0.06);
+  }
+  .drop-title { font-size: 1rem; font-weight: 700; margin-top: 6px; }
+  .drop-sub { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .toolbar-group { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px; border-radius: 9px;
+    font-size: 0.83rem; font-weight: 600;
+    border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text);
+    cursor: pointer; transition: all 0.15s ease;
+    text-decoration: none;
+  }
+  .btn:hover:not(:disabled) { border-color: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff; border: none;
+  }
+  .btn-primary:hover:not(:disabled) { opacity: 0.92; }
+  .btn.active-mode { border-color: var(--accent); background: rgba(0, 212, 255, 0.16); color: var(--accent); }
+
+  .coords {
+    font-family: "JetBrains Mono", Consolas, monospace;
+    font-size: 0.78rem; color: var(--muted);
+    background: rgba(0, 0, 0, 0.28);
+    padding: 6px 10px; border-radius: 8px;
+    border: 1px solid var(--border);
+  }
+
+  .stage {
+    position: relative;
+    display: flex; justify-content: center; align-items: center;
+    background: #06080f;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    min-height: 280px;
+    max-height: 68vh;
+    overflow: hidden;
+    user-select: none;
+  }
+  canvas#editorCanvas {
+    max-width: 100%; max-height: 66vh;
+    width: auto; height: auto;
+    display: block; cursor: crosshair;
+    touch-action: none;
+  }
+  .hidden { display: none !important; }
+
+  /* Before / After Compare */
+  .compare-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #06080f;
+    user-select: none;
+  }
+  .compare-wrap img {
+    display: block; width: 100%; height: auto; pointer-events: none;
+  }
+  .compare-after {
+    position: absolute; inset: 0; overflow: hidden;
+  }
+  .compare-after img { width: 100%; height: 100%; object-fit: cover; }
+  .compare-divider {
+    position: absolute; top: 0; bottom: 0; width: 2px;
+    background: var(--accent); cursor: ew-resize;
+    box-shadow: 0 0 12px var(--accent);
+  }
+  .compare-handle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 30px; height: 30px; border-radius: 50%;
+    background: var(--accent); color: #04131c;
+    display: grid; place-items: center; font-weight: 900; font-size: 0.78rem;
+  }
+  .tag {
+    position: absolute; top: 10px;
+    padding: 3px 9px; border-radius: 999px;
+    font-size: 0.72rem; font-weight: 700;
+    background: rgba(10, 12, 20, 0.75); border: 1px solid var(--border);
+  }
+  .tag-left { left: 10px; }
+  .tag-right { right: 10px; color: var(--ok); }
+
+  .note {
+    font-size: 0.8rem; color: var(--muted);
+    padding: 10px 12px; border-radius: 10px;
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    margin-top: 12px;
+  }
+  .status-line { font-size: 0.82rem; color: var(--muted); margin-top: 10px; }
+  .status-line.ok { color: var(--ok); }
+  .status-line.err { color: var(--danger); }
+
+  .brush-ctrl { display: inline-flex; align-items: center; gap: 6px; font-size: 0.78rem; color: var(--muted); }
+  input[type="range"] { accent-color: var(--accent); }
+
+  footer {
+    text-align: center; font-size: 0.76rem; color: var(--muted);
+    margin-top: 22px;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo">CleanFrame</div>
+    <div class="badge">● Processed locally — never uploaded</div>
+  </header>
+
+  <div class="steps">
+    <div class="step active" id="st1"><span class="step-num">1</span>Upload Media</div>
+    <div class="step" id="st2"><span class="step-num">2</span>Select Watermark</div>
+    <div class="step" id="st3"><span class="step-num">3</span>Remove &amp; Inspect</div>
+    <div class="step" id="st4"><span class="step-num">4</span>Download</div>
+  </div>
+
+  <!-- Step 1: Upload -->
+  <div class="card">
+    <div class="dropzone" id="dropzone">
+      <div style="font-size: 1.8rem;">⬆️</div>
+      <div class="drop-title">Drag &amp; drop an image (or video frame preview)</div>
+      <div class="drop-sub">Supports PNG, JPG, WebP · Video mode lets you mark coordinates and copy a ready FFmpeg <code>delogo</code> command</div>
+      <input type="file" id="fileInput" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm,video/quicktime" hidden />
+    </div>
+    <div class="status-line" id="uploadStatus">No file loaded yet.</div>
+  </div>
+
+  <!-- Step 2: Editor -->
+  <div class="card hidden" id="editorCard">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn active-mode" id="boxModeBtn">▭ Box Select</button>
+        <button class="btn" id="brushModeBtn">🖌 Brush Mask</button>
+        <label class="brush-ctrl hidden" id="brushSizeWrap">
+          Size <input type="range" id="brushSize" min="8" max="90" value="28" />
+        </label>
+        <button class="btn" id="undoBtn">Undo</button>
+        <button class="btn" id="clearBtn">Clear</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="coords" id="coordsDisplay">X: 0  Y: 0  W: 0  H: 0</span>
+        <button class="btn btn-primary" id="processBtn" disabled>Remove Watermark</button>
+      </div>
+    </div>
+
+    <div class="stage">
+      <canvas id="editorCanvas"></canvas>
+    </div>
+
+    <div class="note hidden" id="videoNote"></div>
+  </div>
+
+  <!-- Step 3 & 4: Before / After Preview & Download -->
+  <div class="card hidden" id="resultCard">
+    <div class="toolbar">
+      <div>
+        <strong style="font-size:0.95rem;">Before / After Preview</strong>
+        <span style="font-size:0.78rem; color:var(--muted); margin-left:8px;">Drag the cyan line to compare</span>
+      </div>
+      <div class="toolbar-group">
+        <a class="btn btn-primary" id="downloadBtn" download="cleaned_image.png">↓ Download Cleaned PNG</a>
+      </div>
+    </div>
+
+    <div class="compare-wrap" id="compareWrap">
+      <img id="beforeImg" alt="Original" />
+      <div class="compare-after" id="compareAfter" style="clip-path: inset(0 0 0 50%);">
+        <img id="afterImg" alt="Cleaned" />
+      </div>
+      <div class="compare-divider" id="compareDivider" style="left: 50%;">
+        <div class="compare-handle">⇆</div>
+      </div>
+      <span class="tag tag-left">Original</span>
+      <span class="tag tag-right">Cleaned</span>
+    </div>
+    <div class="status-line ok" id="resultStatus"></div>
+  </div>
+
+  <footer>⚠️ Only edit media you own or have permission to modify.</footer>
+</div>
+
+<script>
+  const $ = id => document.getElementById(id);
+
+  const dropzone = $('dropzone');
+  const fileInput = $('fileInput');
+  const uploadStatus = $('uploadStatus');
+  const editorCard = $('editorCard');
+  const editorCanvas = $('editorCanvas');
+  const ctx = editorCanvas.getContext('2d');
+  const coordsDisplay = $('coordsDisplay');
+  const boxModeBtn = $('boxModeBtn');
+  const brushModeBtn = $('brushModeBtn');
+  const brushSizeWrap = $('brushSizeWrap');
+  const brushSizeInput = $('brushSize');
+  const undoBtn = $('undoBtn');
+  const clearBtn = $('clearBtn');
+  const processBtn = $('processBtn');
+  const videoNote = $('videoNote');
+  const resultCard = $('resultCard');
+  const beforeImg = $('beforeImg');
+  const afterImg = $('afterImg');
+  const downloadBtn = $('downloadBtn');
+  const resultStatus = $('resultStatus');
+  const compareWrap = $('compareWrap');
+  const compareAfter = $('compareAfter');
+  const compareDivider = $('compareDivider');
+
+  // Offscreen source + mask
+  const srcCanvas = document.createElement('canvas');
+  const srcCtx = srcCanvas.getContext('2d', { willReadFrequently: true });
+  const maskCanvas = document.createElement('canvas');
+  const maskCtx = maskCanvas.getContext('2d', { willReadFrequently: true });
+
+  let mode = 'box'; // 'box' | 'brush'
+  let isVideo = false;
+  let currentFileName = 'image';
+  let boxes = [];
+  let brushHistory = [];
+  let isPointerDown = false;
+  let dragStart = null;
+  let draftBox = null;
+
+  function setStep(n) {
+    for (let i = 1; i <= 4; i++) {
+      const el = $('st' + i);
+      el.classList.remove('active', 'done');
+      if (i < n) el.classList.add('done');
+      else if (i === n) el.classList.add('active');
+    }
+  }
+
+  // Upload wiring
+  dropzone.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', e => {
+    if (e.target.files[0]) loadFile(e.target.files[0]);
+  });
+  dropzone.addEventListener('dragover', e => {
+    e.preventDefault();
+    dropzone.classList.add('dragover');
+  });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+  dropzone.addEventListener('drop', e => {
+    e.preventDefault();
+    dropzone.classList.remove('dragover');
+    if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+  });
+
+  function loadFile(file) {
+    currentFileName = file.name.replace(/\.[^/.]+$/, '');
+    boxes = [];
+    brushHistory = [];
+    resultCard.classList.add('hidden');
+    videoNote.classList.add('hidden');
+    videoNote.innerHTML = '';
+
+    const url = URL.createObjectURL(file);
+
+    if (file.type.startsWith('image/')) {
+      isVideo = false;
+      const img = new Image();
+      img.onload = () => {
+        initCanvases(img.naturalWidth, img.naturalHeight);
+        srcCtx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        editorCard.classList.remove('hidden');
+        uploadStatus.className = 'status-line ok';
+        uploadStatus.textContent = `Loaded image: ${file.name} (${img.naturalWidth}×${img.naturalHeight} px)`;
+        processBtn.textContent = 'Remove Watermark';
+        brushModeBtn.disabled = false;
+        setStep(2);
+        renderEditor();
+        updateProcessState();
+      };
+      img.onerror = () => {
+        uploadStatus.className = 'status-line err';
+        uploadStatus.textContent = 'Could not read image file.';
+      };
+      img.src = url;
+    } else if (file.type.startsWith('video/')) {
+      isVideo = true;
+      const video = document.createElement('video');
+      video.src = url;
+      video.muted = true;
+      video.playsInline = true;
+      video.onloadedmetadata = () => {
+        video.currentTime = Math.min(0.5, video.duration / 2 || 0);
+      };
+      video.onseeked = () => {
+        initCanvases(video.videoWidth, video.videoHeight);
+        srcCtx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+        URL.revokeObjectURL(url);
+        editorCard.classList.remove('hidden');
+        uploadStatus.className = 'status-line ok';
+        uploadStatus.textContent = `Loaded video frame: ${file.name} (${video.videoWidth}×${video.videoHeight} px)`;
+        mode = 'box';
+        boxModeBtn.classList.add('active-mode');
+        brushModeBtn.classList.remove('active-mode');
+        brushModeBtn.disabled = true;
+        brushSizeWrap.classList.add('hidden');
+        processBtn.textContent = 'Generate FFmpeg Command';
+        videoNote.classList.remove('hidden');
+        videoNote.innerHTML = 'Video note: Browsers block full local FFmpeg.wasm video re-encoding on double-clicked <code>file://</code> pages. Draw a tight box over the watermark, then click <strong>Generate FFmpeg Command</strong> to copy the exact one-line local command.';
+        setStep(2);
+        renderEditor();
+        updateProcessState();
+      };
+      video.onerror = () => {
+        uploadStatus.className = 'status-line err';
+        uploadStatus.textContent = 'Unsupported video codec or unreadable file.';
+      };
+    } else {
+      uploadStatus.className = 'status-line err';
+      uploadStatus.textContent = 'Unsupported file type. Use PNG, JPG, WebP, MP4, MOV, or WebM.';
+    }
+  }
+
+  function initCanvases(w, h) {
+    srcCanvas.width = w; srcCanvas.height = h;
+    maskCanvas.width = w; maskCanvas.height = h;
+    editorCanvas.width = w; editorCanvas.height = h;
+    maskCtx.clearRect(0, 0, w, h);
+  }
+
+  function getCanvasPos(e) {
+    const rect = editorCanvas.getBoundingClientRect();
+    const scaleX = editorCanvas.width / rect.width;
+    const scaleY = editorCanvas.height / rect.height;
+    return {
+      x: Math.max(0, Math.min(editorCanvas.width, (e.clientX - rect.left) * scaleX)),
+      y: Math.max(0, Math.min(editorCanvas.height, (e.clientY - rect.top) * scaleY))
+    };
+  }
+
+  function renderEditor() {
+    ctx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
+    ctx.drawImage(srcCanvas, 0, 0);
+
+    // Draw brush mask overlay
+    ctx.save();
+    ctx.globalAlpha = 0.45;
+    ctx.drawImage(maskCanvas, 0, 0);
+    ctx.restore();
+
+    // Draw saved boxes + active draft box
+    const all = draftBox ? [...boxes, draftBox] : boxes;
+    all.forEach(b => {
+      ctx.save();
+      ctx.fillStyle = 'rgba(0, 212, 255, 0.22)';
+      ctx.strokeStyle = '#00d4ff';
+      ctx.lineWidth = Math.max(2, editorCanvas.width / 450);
+      ctx.fillRect(b.x, b.y, b.w, b.h);
+      ctx.strokeRect(b.x, b.y, b.w, b.h);
+      ctx.restore();
+    });
+  }
+
+  function hasBrushPixels() {
+    const data = maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height).data;
+    for (let i = 3; i < data.length; i += 16) {
+      if (data[i] > 0) return true;
+    }
+    return false;
+  }
+
+  function updateProcessState() {
+    processBtn.disabled = !(boxes.length > 0 || hasBrushPixels());
+  }
+
+  // Mode buttons
+  boxModeBtn.onclick = () => {
+    mode = 'box';
+    boxModeBtn.classList.add('active-mode');
+    brushModeBtn.classList.remove('active-mode');
+    brushSizeWrap.classList.add('hidden');
+  };
+  brushModeBtn.onclick = () => {
+    if (isVideo) return;
+    mode = 'brush';
+    brushModeBtn.classList.add('active-mode');
+    boxModeBtn.classList.remove('active-mode');
+    brushSizeWrap.classList.remove('hidden');
+  };
+
+  // Pointer drawing
+  editorCanvas.addEventListener('pointerdown', e => {
+    if (!srcCanvas.width) return;
+    isPointerDown = true;
+    editorCanvas.setPointerCapture(e.pointerId);
+    const p = getCanvasPos(e);
+
+    if (mode === 'box') {
+      dragStart = p;
+      draftBox = { x: Math.round(p.x), y: Math.round(p.y), w: 0, h: 0 };
+    } else {
+      brushHistory.push(maskCtx.getImageData(0, 0, maskCanvas.width, maskCanvas.height));
+      if (brushHistory.length > 15) brushHistory.shift();
+      paintBrush(p.x, p.y);
+      renderEditor();
+    }
+  });
+
+  editorCanvas.addEventListener('pointermove', e => {
+    if (!isPointerDown) return;
+    const p = getCanvasPos(e);
+
+    if (mode === 'box' && dragStart) {
+      const x = Math.round(Math.min(dragStart.x, p.x));
+      const y = Math.round(Math.min(dragStart.y, p.y));
+      const w = Math.round(Math.abs(p.x - dragStart.x));
+      const h = Math.round(Math.abs(p.y - dragStart.y));
+      draftBox = { x, y, w, h };
+      coordsDisplay.textContent = `X: ${x}  Y: ${y}  W: ${w}  H: ${h}`;
+      renderEditor();
+    } else if (mode === 'brush') {
+      paintBrush(p.x, p.y);
+      renderEditor();
+    }
+  });
+
+  editorCanvas.addEventListener('pointerup', () => {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    if (mode === 'box' && draftBox) {
+      if (draftBox.w >= 6 && draftBox.h >= 6) {
+        boxes.push(draftBox);
+      }
+      draftBox = null;
+      dragStart = null;
+      renderEditor();
+    }
+    updateProcessState();
+  });
+
+  function paintBrush(x, y) {
+    const r = Number(brushSizeInput.value) * (editorCanvas.width / Math.max(400, editorCanvas.getBoundingClientRect().width));
+    maskCtx.fillStyle = '#00d4ff';
+    maskCtx.beginPath();
+    maskCtx.arc(x, y, Math.max(4, r / 2), 0, Math.PI * 2);
+    maskCtx.fill();
+  }
+
+  undoBtn.onclick = () => {
+    if (mode === 'brush' && brushHistory.length) {
+      maskCtx.putImageData(brushHistory.pop(), 0, 0);
+    } else if (boxes.length) {
+      boxes.pop();
+    } else if (brushHistory.length) {
+      maskCtx.putImageData(brushHistory.pop(), 0, 0);
+    }
+    renderEditor();
+    updateProcessState();
+  };
+
+  clearBtn.onclick = () => {
+    boxes = [];
+    brushHistory = [];
+    maskCtx.clearRect(0, 0, maskCanvas.width, maskCanvas.height);
+    coordsDisplay.textContent = 'X: 0  Y: 0  W: 0  H: 0';
+    renderEditor();
+    updateProcessState();
+  };
+
+  // Processing
+  processBtn.onclick = () => {
+    if (isVideo) {
+      const filters = boxes
+        .map(b => `delogo=x=${Math.max(1, b.x)}:y=${Math.max(1, b.y)}:w=${Math.min(srcCanvas.width - b.x - 1, b.w)}:h=${Math.min(srcCanvas.height - b.y - 1, b.h)}`)
+        .join(',');
+      const cmd = `ffmpeg -i "${currentFileName}.mp4" -vf "${filters}" -c:v libx264 -crf 20 -c:a copy "${currentFileName}_cleaned.mp4"`;
+      navigator.clipboard?.writeText(cmd);
+      videoNote.innerHTML = `<strong>Copied FFmpeg command to clipboard:</strong><br><code style="display:block;margin-top:6px;padding:8px;background:rgba(0,0,0,0.45);border-radius:8px;word-break:break-all;color:#34d399;">${cmd}</code>`;
+      setStep(4);
+      return;
+    }
+
+    processBtn.disabled = true;
+    processBtn.textContent = 'Cleaning...';
+
+    setTimeout(() => {
+      const w = srcCanvas.width;
+      const h = srcCanvas.height;
+      const out = srcCtx.getImageData(0, 0, w, h);
+      const data = out.data;
+
+      // Build unified binary mask (boxes + brush)
+      const workMask = document.createElement('canvas');
+      workMask.width = w; workMask.height = h;
+      const wmCtx = workMask.getContext('2d');
+      wmCtx.drawImage(maskCanvas, 0, 0);
+      wmCtx.fillStyle = '#00d4ff';
+      boxes.forEach(b => wmCtx.fillRect(b.x, b.y, b.w, b.h));
+
+      const mData = wmCtx.getImageData(0, 0, w, h).data;
+      const mask = new Uint8Array(w * h);
+      let minX = w, minY = h, maxX = 0, maxY = 0;
+
+      for (let y = 0; y < h; y++) {
+        for (let x = 0; x < w; x++) {
+          const idx = y * w + x;
+          if (mData[idx * 4 + 3] > 20) {
+            mask[idx] = 1;
+            if (x < minX) minX = x;
+            if (y < minY) minY = y;
+            if (x > maxX) maxX = x;
+            if (y > maxY) maxY = y;
+          }
+        }
+      }
+
+      if (minX <= maxX && minY <= maxY) {
+        // Multi-pass iterative neighbor diffusion (preserves all outside pixels)
+        const pad = 2;
+        const x0 = Math.max(0, minX - pad);
+        const y0 = Math.max(0, minY - pad);
+        const x1 = Math.min(w - 1, maxX + pad);
+        const y1 = Math.min(h - 1, maxY + pad);
+
+        // Pass 1: inward ring fill from known pixels
+        const filled = new Uint8Array(w * h);
+        for (let i = 0; i < mask.length; i++) filled[i] = mask[i] ? 0 : 1;
+
+        let remaining = true;
+        let safety = 0;
+        while (remaining && safety < 250) {
+          remaining = false;
+          safety++;
+          const newlyFilled = [];
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const i = y * w + x;
+              if (filled[i]) continue;
+              let r = 0, g = 0, b = 0, c = 0;
+              for (let dy = -1; dy <= 1; dy++) {
+                for (let dx = -1; dx <= 1; dx++) {
+                  if (!dx && !dy) continue;
+                  const nx = x + dx, ny = y + dy;
+                  if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+                    const ni = ny * w + nx;
+                    if (filled[ni]) {
+                      r += data[ni * 4];
+                      g += data[ni * 4 + 1];
+                      b += data[ni * 4 + 2];
+                      c++;
+                    }
+                  }
+                }
+              }
+              if (c > 0) {
+                newlyFilled.push([i, r / c, g / c, b / c]);
+              } else {
+                remaining = true;
+              }
+            }
+          }
+          for (const [i, r, g, b] of newlyFilled) {
+            data[i * 4] = r;
+            data[i * 4 + 1] = g;
+            data[i * 4 + 2] = b;
+            filled[i] = 1;
+          }
+        }
+
+        // Pass 2: smooth diffusion strictly inside the masked region
+        const passes = 18;
+        for (let p = 0; p < passes; p++) {
+          for (let y = y0; y <= y1; y++) {
+            for (let x = x0; x <= x1; x++) {
+              const i = y * w + x;
+              if (!mask[i]) continue;
+              let r = 0, g = 0, b = 0, c = 0;
+              const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+              for (const [dx, dy] of dirs) {
+                const nx = x + dx, ny = y + dy;
+                if (nx >= 0 && nx < w && ny >= 0 && ny < h) {
+                  const ni = ny * w + nx;
+                  r += data[ni * 4];
+                  g += data[ni * 4 + 1];
+                  b += data[ni * 4 + 2];
+                  c++;
+                }
+              }
+              if (c > 0) {
+                data[i * 4] = r / c;
+                data[i * 4 + 1] = g / c;
+                data[i * 4 + 2] = b / c;
+              }
+            }
+          }
+        }
+      }
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = w; outCanvas.height = h;
+      outCanvas.getContext('2d').putImageData(out, 0, 0);
+
+      const beforeUrl = srcCanvas.toDataURL('image/png');
+      const afterUrl = outCanvas.toDataURL('image/png');
+
+      beforeImg.src = beforeUrl;
+      afterImg.src = afterUrl;
+      downloadBtn.href = afterUrl;
+      downloadBtn.download = `${currentFileName}_cleaned.png`;
+
+      resultCard.classList.remove('hidden');
+      resultStatus.textContent = `Done — cleaned region reconstructed locally at full ${w}×${h} resolution (pixels outside your selection were left untouched).`;
+      processBtn.textContent = 'Remove Watermark';
+      processBtn.disabled = false;
+      setStep(4);
+      resultCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 30);
+  };
+
+  // Interactive split slider
+  let sliding = false;
+  function updateSplit(clientX) {
+    const rect = compareWrap.getBoundingClientRect();
+    const pct = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+    compareAfter.style.clipPath = `inset(0 0 0 ${pct}%)`;
+    compareDivider.style.left = pct + '%';
+  }
+  compareWrap.addEventListener('pointerdown', e => { sliding = true; updateSplit(e.clientX); });
+  window.addEventListener('pointermove', e => { if (sliding) updateSplit(e.clientX); });
+  window.addEventListener('pointerup', () => { sliding = false; });
+</script>
+</body>
+</html>
