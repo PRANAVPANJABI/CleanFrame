@@ -53,6 +53,23 @@ With **CleanFrame**, every pixel is processed right on your own computer using t
 - 🌙 **Clean Dark Glassmorphism UI** — Single self-contained HTML file with zero external build tools or servers needed
 
 ---
+---
+
+## 📸 Before & After
+
+<table>
+  <tr>
+    <th width="50%" align="center">Before (Original)</th>
+    <th width="50%" align="center">After (Cleaned)</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="before.png" alt="Before" width="100%" /></td>
+    <td width="50%"><img src="after.png" alt="After" width="100%" /></td>
+  </tr>
+</table>
+
+---
+---
 
 ## 🛠️ How to Use
 
