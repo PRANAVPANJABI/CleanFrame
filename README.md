@@ -1,60 +1,61 @@
 <div align="center">
 
-# ✨ CleanFrame
+# âœ¨ CleanFrame
 
-**Local, Zero-Upload Watermark Remover for Images & Videos (Browser + FFmpeg `delogo`)**
+**Local, Zero-Upload Watermark Remover for Images & FFmpeg `delogo` Helper for Videos**
 
-[![Live Demo](https://shields.io)](https://github.io)
+[![Live Demo](https://img.shields.io/badge/LIVE_DEMO-CleanFrame-00d4ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://pranavpanjabi.github.io/CleanFrame/)
 [![Status](https://img.shields.io/badge/STATUS-ACTIVE-34d399?style=for-the-badge)](#)
 [![Privacy](https://img.shields.io/badge/PRIVACY-100%25_LOCAL-8b5cf6?style=for-the-badge)](#)
 [![License](https://img.shields.io/badge/LICENSE-MIT-fbbf24?style=for-the-badge)](#)
 
 <p>
   Most online watermark removers force you to <strong>pay a subscription, create an account, or upload private files to unknown servers</strong>.<br />
-  <strong>CleanFrame</strong> runs 100% inside your browser — free, offline-friendly, no login, and zero uploads.
+  <strong>CleanFrame</strong> runs directly inside your browser â€” free, offline-friendly, no login, and zero uploads.
 </p>
 
-[🚀 **Try Live Demo**](https://github.io) • [⚡ **Features**](#-features) • [🧑‍🎨 **Target Users**](#-target-users) • [🛠️ **How to Use**](#️-how-to-use) • [🧰 **Tech Stack**](#-tech-stack)
+[ðŸš€ **Try Live Demo**](https://pranavpanjabi.github.io/CleanFrame/) â€¢ [âš¡ **Features**](#-features) â€¢ [ðŸ§‘â€ðŸŽ¨ **Who It's For**](#-who-its-for) â€¢ [ðŸ› ï¸ **How to Use**](#ï¸-how-to-use) â€¢ [ðŸ§° **Tech Stack**](#-tech-stack)
 
 </div>
 
 ---
 
-## 🎯 Why CleanFrame?
+## ðŸŽ¯ Why CleanFrame?
 
 Whether you edit AI-generated graphics, clean up your own exported clips, or prep corner-stamped assets before publishing, you shouldn't have to:
-- ❌ Sign up or enter an email just to download one cleaned image or video
-- ❌ Hit annoying daily limits or pay monthly subscriptions
-- ❌ Upload personal media to third-party servers
+- âŒ Sign up or enter an email just to download one cleaned image
+- âŒ Hit annoying daily limits or pay monthly subscriptions
+- âŒ Upload personal images or videos to third-party servers
 
-With **CleanFrame**, every pixel is processed right on your own computer using the HTML5 `<canvas>` and `MediaRecorder` APIs.
+With **CleanFrame**, every pixel is processed right on your own computer using the HTML5 `<canvas>` API.
 
 ---
 
-## 🧑‍🎨 Target Users
+## ðŸ§‘â€ðŸŽ¨ Who It's For
 
 | User | How CleanFrame Helps |
 | :--- | :--- |
-| **YouTubers & Reels Creators** | Clean corner stamps from your own AI-generated images/clips right in the browser, or copy exact `x, y, w, h` coordinates for lossless FFmpeg video cleanup |
-| **Designers & Editors** | Paint irregular logos with the brush mask, tune blend softness, and inspect details at **2× zoom** with the interactive Before/After slider |
-| **Everyday Users** | Remove small corner marks from your own PNG/JPG/WebP images and MP4/WebM/MOV videos with zero installation |
-| **Developers & Power Users** | Generate ready-to-run local `ffmpeg delogo` CLI commands instead of guessing pixel coordinates by hand |
+| **YouTubers & Reels Creators** | Quickly clean corner stamps from your own AI-generated images/thumbnails and grab exact `x, y, w, h` coordinates for FFmpeg video cleanup |
+| **Designers & Editors** | Select irregular logos with the brush mask and compare before/after with an interactive split slider |
+| **Everyday Users** | Remove small corner marks from your own generated PNG/JPG/WebP images directly in the browser with no install |
+| **Developers & Power Users** | Generate ready-to-run local `ffmpeg delogo` commands instead of guessing pixel coordinates by hand |
 
 ---
 
-## ✨ Features
+## âœ¨ Features
 
-- 🔒 **100% Local & Zero-Upload** — All image and video processing happens in browser memory; nothing ever leaves your device
-- ▭ **Multi-Box & Brush Masking** — Draw tight rectangle boxes or paint irregular shapes with adjustable brush size, snapshot **Undo (`Ctrl+Z`)**, and **Clear**
-- 🎚️ **Blend Softness & Edge Feathering** — Adjust diffusion passes (`5–40`) with Gaussian-feathered edges so gradients blend smoothly without harsh seams
-- 🎬 **In-Browser Video Cleaning + FFmpeg Helper** — Clean videos directly in your browser (exported as `.webm` with live progress) or copy a one-line local `ffmpeg delogo` command for lossless rendering
-- 🔀 **Interactive Before / After Slider & 2× Zoom** — Drag the split divider and toggle **2× pannable zoom** to inspect cleaned pixels before exporting
-- 📦 **Multi-Format Export (`PNG`, `WebP`, `JPG`)** — Choose lossless PNG or compressed WebP/JPG with a quality slider, live file-size readout, and automatic EXIF metadata stripping
-- 🎨 **Light / Mid-Slate / Dark Studio Themes** — Switch between calibrated Mid-Slate Studio (with transparency checkerboard), Light, and Dark modes with saved preferences
+- ðŸ”’ **Runs Locally in Browser** â€” Files stay on your device memory and are never uploaded anywhere
+- â–­ **Multi-Box Rectangle Selection** â€” Draw one or multiple tight selection boxes over corner marks
+- ðŸ–Œï¸ **Brush Mask Tool (Image Mode)** â€” Paint directly over irregular shapes with an adjustable brush size, plus Undo & Clear controls
+- ðŸ”€ **Interactive Before / After Slider** â€” Drag the split divider to inspect the cleaned result before downloading
+- ðŸ–¼ï¸ **Full-Resolution Lossless Export** â€” Pixels outside your selection remain untouched; exports directly as PNG
+- ðŸŽ¬ **Video Frame & FFmpeg Helper** â€” Drop a video (MP4/MOV/WebM) to grab a frame, mark the exact coordinates, and copy a ready local `ffmpeg` command
+- ðŸŒ™ **Clean Dark Glassmorphism UI** â€” Single self-contained HTML file with zero external build tools or servers needed
 
 ---
+---
 
-## 📸 Before & After
+## ðŸ“¸ Before & After
 
 <table>
   <tr>
@@ -68,65 +69,66 @@ With **CleanFrame**, every pixel is processed right on your own computer using t
 </table>
 
 ---
+---
 
-## 🛠️ How to Use
+## ðŸ› ï¸ How to Use
 
-### Option 1 — Use Online (No Download)
-1. Open **[pranavpanjabi.github.io/CleanFrame](https://github.io)**
-2. Drag & drop your image (`PNG`, `JPG`, `WebP`) or video (`MP4`, `WebM`, `MOV`)
-3. Draw a **Box** or paint with the **Brush** over the watermark and adjust **Blend Softness**
-4. Click **Remove Watermark** (or **Process Video in Browser** / **Copy FFmpeg Command** for videos)
-5. Inspect with the **Before / After** slider (and **2× Zoom**), pick `PNG`, `WebP`, or `JPG`, and download
+### Option 1 â€” Use Online (No Download)
+1. Open **[pranavpanjabi.github.io/CleanFrame](https://pranavpanjabi.github.io/CleanFrame/)**
+2. Drag & drop your image or video
+3. Draw a **Box** or paint with the **Brush** over the watermark
+4. Click **Remove Watermark** (for images) or **Generate FFmpeg Command** (for videos)
+5. Inspect with the **Before / After** slider and click **Download Cleaned PNG**
 
-### Option 2 — Run Offline on Your Computer
+### Option 2 â€” Run Offline on Your Computer
 1. Download `index.html` from this repository
-2. Double-click `index.html` to open it in Chrome, Edge, or Firefox — no Python, Node, or server required
+2. Double-click `index.html` to open it in Chrome, Edge, or Firefox â€” no Python, Node, or server required
 
-### Optional: Running the Copied Video Command Locally with FFmpeg
-For lossless/high-bitrate MP4 rendering, copy the generated command from video mode and run it locally with [FFmpeg](https://ffmpeg.org):
+### Running the Copied Video Command Locally
+When you drop a video, CleanFrame outputs a command like:
 ```bash
 ffmpeg -i "my_video.mp4" -vf "delogo=x=10:y=10:w=120:h=45" -c:v libx264 -crf 20 -c:a copy "my_video_cleaned.mp4"
 ```
+Run it in your terminal or command prompt (with [FFmpeg](https://ffmpeg.org/) installed) to clean the video locally while keeping the original video's audio untouched.
 
 ---
 
-## ⚠️ Honest Notes & Limitations
+## âš ï¸ Honest Notes & Limitations
 
-- **Best suited for:** Solid, plain, or lightly textured corner watermarks, timestamps, and logos.
-- **Limitations:** Because cleanup runs locally via multi-pass neighbor diffusion (no heavy cloud GPU model), complex textures, detailed faces, or busy moving video backgrounds may show soft blending.
-- **Browser video export:** In-browser video processing outputs `.webm` via `MediaRecorder`; use the built-in **Copy FFmpeg Command** button when you need `.mp4` with original audio preserved.
+- **Best suited for:** Solid, plain, or lightly textured corner watermarks and logos.
+- **Limitations:** Because image cleanup uses lightweight local neighbor-diffusion (no heavy cloud GPU model), complex textures, detailed faces, or busy moving backgrounds may show soft blending.
 - **Permission reminder:** Only edit media you own or have permission to modify.
 
 ---
 
-## 🧰 Tech Stack
+## ðŸ§° Tech Stack
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![HTML5 Canvas](https://shields.io)
+![HTML5 Canvas](https://img.shields.io/badge/Canvas_API-00d4ff?style=for-the-badge)
 ![FFmpeg](https://img.shields.io/badge/FFmpeg-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
 
 | Technology | Purpose |
 | :--- | :--- |
-| **HTML5 / CSS3** | Single-file layout, `[data-theme]` Light/Mid-Slate/Dark studio themes, and checkerboard stage |
-| **Vanilla JavaScript** | File handling, pointer drawing, snapshot undo history, and split-slider/zoom controls |
-| **Canvas 2D & MediaRecorder APIs** | Client-side feathered mask diffusion, frame-by-frame video cleaning, and multi-format export |
+| **HTML5 / CSS3** | Single-file layout and dark glassmorphism interface |
+| **Vanilla JavaScript** | File handling, pointer drawing, state, and split-slider controls |
+| **Canvas 2D API** | Client-side mask building, pixel diffusion fill, and PNG export |
 | **FFmpeg (`delogo`)** | Local CLI video watermark removal command generation |
 
 ---
 
-## 👤 Author & Links
+## ðŸ‘¤ Author & Links
 
 <div align="center">
 
 Built by **Pranavkumar Panjabi**
 
-[![Portfolio](https://shields.io)](https://github.io)
-[![GitHub](https://img.shields.io/badge/GitHub-PRANAVPANJABI-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-pranavpanjabi.github.io-00d4ff?style=for-the-badge&logo=googlechrome&logoColor=white)](https://pranavpanjabi.github.io/)
+[![GitHub](https://img.shields.io/badge/GitHub-PRANAVPANJABI-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/PRANAVPANJABI)
 
 <br />
 
-**If CleanFrame saved you time, please consider giving it a ⭐ star — it helps others find the tool!**
+**If CleanFrame saved you time, please consider giving it a â­ star â€” it helps others find the tool!**
 
 </div>
