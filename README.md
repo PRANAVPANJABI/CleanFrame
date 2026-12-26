@@ -1,6 +1,6 @@
 <div align="center">
 
-# âœ¨ CleanFrame
+# ✨ CleanFrame
 
 **Local, Zero-Upload Watermark Remover for Images & FFmpeg `delogo` Helper for Videos**
 
@@ -11,27 +11,27 @@
 
 <p>
   Most online watermark removers force you to <strong>pay a subscription, create an account, or upload private files to unknown servers</strong>.<br />
-  <strong>CleanFrame</strong> runs directly inside your browser â€” free, offline-friendly, no login, and zero uploads.
+  <strong>CleanFrame</strong> runs directly inside your browser — free, offline-friendly, no login, and zero uploads.
 </p>
 
-[ðŸš€ **Try Live Demo**](https://pranavpanjabi.github.io/CleanFrame/) â€¢ [âš¡ **Features**](#-features) â€¢ [ðŸ§‘â€ðŸŽ¨ **Who It's For**](#-who-its-for) â€¢ [ðŸ› ï¸ **How to Use**](#ï¸-how-to-use) â€¢ [ðŸ§° **Tech Stack**](#-tech-stack)
+[🚀 **Try Live Demo**](https://pranavpanjabi.github.io/CleanFrame/) • [⚡ **Features**](#-features) • [🧑‍🎨 **Target Users**](#-target-users) • [🛠️ **How to Use**](#️-how-to-use) • [🧰 **Tech Stack**](#-tech-stack)
 
 </div>
 
 ---
 
-## ðŸŽ¯ Why CleanFrame?
+## 🎯 Why CleanFrame?
 
 Whether you edit AI-generated graphics, clean up your own exported clips, or prep corner-stamped assets before publishing, you shouldn't have to:
-- âŒ Sign up or enter an email just to download one cleaned image
-- âŒ Hit annoying daily limits or pay monthly subscriptions
-- âŒ Upload personal images or videos to third-party servers
+- ❌ Sign up or enter an email just to download one cleaned image
+- ❌ Hit annoying daily limits or pay monthly subscriptions
+- ❌ Upload personal images or videos to third-party servers
 
 With **CleanFrame**, every pixel is processed right on your own computer using the HTML5 `<canvas>` API.
 
 ---
 
-## ðŸ§‘â€ðŸŽ¨ Who It's For
+## 🧑‍🎨 Target Users
 
 | User | How CleanFrame Helps |
 | :--- | :--- |
@@ -42,20 +42,20 @@ With **CleanFrame**, every pixel is processed right on your own computer using t
 
 ---
 
-## âœ¨ Features
+## ✨ Features
 
-- ðŸ”’ **Runs Locally in Browser** â€” Files stay on your device memory and are never uploaded anywhere
-- â–­ **Multi-Box Rectangle Selection** â€” Draw one or multiple tight selection boxes over corner marks
-- ðŸ–Œï¸ **Brush Mask Tool (Image Mode)** â€” Paint directly over irregular shapes with an adjustable brush size, plus Undo & Clear controls
-- ðŸ”€ **Interactive Before / After Slider** â€” Drag the split divider to inspect the cleaned result before downloading
-- ðŸ–¼ï¸ **Full-Resolution Lossless Export** â€” Pixels outside your selection remain untouched; exports directly as PNG
-- ðŸŽ¬ **Video Frame & FFmpeg Helper** â€” Drop a video (MP4/MOV/WebM) to grab a frame, mark the exact coordinates, and copy a ready local `ffmpeg` command
-- ðŸŒ™ **Clean Dark Glassmorphism UI** â€” Single self-contained HTML file with zero external build tools or servers needed
+- 🔒 **Runs Locally in Browser** — Files stay on your device memory and are never uploaded anywhere
+- ▭ **Multi-Box Rectangle Selection** — Draw one or multiple tight selection boxes over corner marks
+- 🖌️ **Brush Mask Tool (Image Mode)** — Paint directly over irregular shapes with an adjustable brush size, plus Undo & Clear controls
+- 🔀 **Interactive Before / After Slider** — Drag the split divider to inspect the cleaned result before downloading
+- 🖼️ **Multi-Format Export (PNG, WebP, JPG) & 2x Zoom** — Pixels outside your selection remain untouched; exports directly as PNG
+- 🎬 **Video Frame & FFmpeg Helper** — Drop a video (MP4/MOV/WebM) to grab a frame, mark the exact coordinates, and copy a ready local `ffmpeg` command
+- 🌙 **Clean Light / Mid-Slate / Dark Studio Themes** — Single self-contained HTML file with zero external build tools or servers needed
 
 ---
 ---
 
-## ðŸ“¸ Before & After
+## 📸 Before & After
 
 <table>
   <tr>
@@ -71,18 +71,18 @@ With **CleanFrame**, every pixel is processed right on your own computer using t
 ---
 ---
 
-## ðŸ› ï¸ How to Use
+## 🛠️ How to Use
 
-### Option 1 â€” Use Online (No Download)
+### Option 1 — Use Online (No Download)
 1. Open **[pranavpanjabi.github.io/CleanFrame](https://pranavpanjabi.github.io/CleanFrame/)**
 2. Drag & drop your image or video
 3. Draw a **Box** or paint with the **Brush** over the watermark
 4. Click **Remove Watermark** (for images) or **Generate FFmpeg Command** (for videos)
 5. Inspect with the **Before / After** slider and click **Download Cleaned PNG**
 
-### Option 2 â€” Run Offline on Your Computer
+### Option 2 — Run Offline on Your Computer
 1. Download `index.html` from this repository
-2. Double-click `index.html` to open it in Chrome, Edge, or Firefox â€” no Python, Node, or server required
+2. Double-click `index.html` to open it in Chrome, Edge, or Firefox — no Python, Node, or server required
 
 ### Running the Copied Video Command Locally
 When you drop a video, CleanFrame outputs a command like:
@@ -93,7 +93,7 @@ Run it in your terminal or command prompt (with [FFmpeg](https://ffmpeg.org/) in
 
 ---
 
-## âš ï¸ Honest Notes & Limitations
+## ⚠️ Honest Notes & Limitations
 
 - **Best suited for:** Solid, plain, or lightly textured corner watermarks and logos.
 - **Limitations:** Because image cleanup uses lightweight local neighbor-diffusion (no heavy cloud GPU model), complex textures, detailed faces, or busy moving backgrounds may show soft blending.
@@ -101,7 +101,7 @@ Run it in your terminal or command prompt (with [FFmpeg](https://ffmpeg.org/) in
 
 ---
 
-## ðŸ§° Tech Stack
+## 🧰 Tech Stack
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
@@ -118,7 +118,7 @@ Run it in your terminal or command prompt (with [FFmpeg](https://ffmpeg.org/) in
 
 ---
 
-## ðŸ‘¤ Author & Links
+## 👤 Author & Links
 
 <div align="center">
 
@@ -129,6 +129,6 @@ Built by **Pranavkumar Panjabi**
 
 <br />
 
-**If CleanFrame saved you time, please consider giving it a â­ star â€” it helps others find the tool!**
+**If CleanFrame saved you time, please consider giving it a ⭐ star — it helps others find the tool!**
 
 </div>
